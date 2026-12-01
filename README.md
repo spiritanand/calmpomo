@@ -31,10 +31,10 @@ The icons are SF Symbols, so they match the rest of your menu bar. Click the ite
 | Moment | Sound |
 |---|---|
 | Focus starts | two soft notes, rising |
-| Focus ends (break or long break starts) | the same notes, twice in quick succession |
+| Focus ends (break or long break starts) | the same notes, twice in quick succession, plus a small pop-up (`☕ Break · 5m`) |
 | Break ends | the same notes, twice in quick succession |
 
-Focus start plays the chime once because you just pressed the key. The time's-up moments play it twice so you notice them away from the desk. The focus note sits at about -26 LUFS; `scripts/gen-sounds.py` rebuilds it (needs ffmpeg), so there are no audio samples to license. Mute everything with `calmpomo mute`.
+Focus start plays the chime once because you just pressed the key. The time's-up moments play it twice so you notice them away from the desk. The focus note sits at about -26 LUFS; `scripts/gen-sounds.py` rebuilds it (needs ffmpeg), so there are no audio samples to license. The break pop-up shows for three seconds, never takes focus, and lets clicks through, so you notice a break even with the sound off. `calmpomo mute` silences the sounds and the pop-up.
 
 ## Requirements
 
@@ -223,7 +223,7 @@ tomat and SwiftBar stay installed; the script prints the commands to remove them
 hotkey tool ────┐
 SwiftBar click ─┼─> bin/calmpomo ──> tomat daemon (login agent)
 terminal ───────┘                         │
-                                          ├─ hooks ──> libexec/calmpomo-hook ──> sounds, log, "break's over" flag
+                                          ├─ hooks ──> libexec/calmpomo-hook ──> sounds, break pop-up, log, "break's over" flag
                                           └─ watch ──> swiftbar/calmpomo.sh ──> menu bar
 ```
 
